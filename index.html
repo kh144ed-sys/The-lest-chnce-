@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الريمونتادا</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--pb:#5D4037;--db:#3E2723;--lb:#8D6E63;--cr:#F5F5DC;--lc:#FAF8F0;--ag:#D4AF37;--sg:#4CAF50;--dr:#F44336;--op:#9C27B0;--ph:#2196F3;--sp:#2E7D32;--rev:#1565C0;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Tajawal',sans-serif;background:linear-gradient(135deg,#FAF8F0 0%,#F5F5DC 100%);min-height:100vh;color:var(--db);line-height:1.6;padding-bottom:220px;}
+.header{background:linear-gradient(135deg,var(--pb) 0%,var(--db) 100%);padding:2rem 1rem;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.15);}
+.main-title{font-size:2.5rem;font-weight:900;color:var(--cr);margin-bottom:.5rem;text-shadow:2px 2px 4px rgba(0,0,0,0.3);}
+.subtitle{font-size:1rem;color:var(--cr);opacity:.9;font-style:italic;}
+.stats-bar{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:1rem;}
+.stat-pill{background:rgba(255,255,255,.2);padding:.5rem 1rem;border-radius:20px;color:white;font-size:.8rem;font-weight:700;}
+.week-nav{display:flex;justify-content:center;align-items:center;gap:1rem;padding:1.5rem;background:var(--lc);border-bottom:3px solid var(--pb);}
+.week-btn{background:var(--pb);color:white;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.2rem;transition:all .3s;}
+.week-btn:hover{background:var(--db);transform:scale(1.1);}
+.week-title{font-size:1.1rem;font-weight:800;color:var(--pb);min-width:250px;text-align:center;}
+.container{max-width:900px;margin:0 auto;padding:1rem;}
+.progress-section{background:white;border-radius:15px;padding:1.5rem;margin:1rem 0;box-shadow:0 4px 15px rgba(0,0,0,.08);}
+.progress-bar{height:20px;background:#eee;border-radius:10px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--sg),var(--ag));border-radius:10px;transition:width .5s;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:white;font-weight:700;}
+.schedule-card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.08);margin:1rem 0;}
+.schedule-header{background:var(--db);color:var(--cr);padding:1rem;text-align:center;font-weight:700;}
+.schedule-table{width:100%;border-collapse:collapse;}
+.schedule-table th{background:var(--pb);color:white;padding:.8rem;font-size:.8rem;}
+.schedule-table td{padding:.8rem;text-align:center;border-bottom:1px solid #eee;font-size:.85rem;}
+.subject-chem{color:var(--sg);font-weight:700;background:rgba(76,175,80,.1);padding:.2rem .5rem;border-radius:8px;}
+.subject-phys{color:var(--ph);font-weight:700;background:rgba(33,150,243,.1);padding:.2rem .5rem;border-radius:8px;}
+.subject-org{color:var(--op);font-weight:700;background:rgba(156,39,176,.1);padding:.2rem .5rem;border-radius:8px;}
+.day-task{background:white;border-radius:15px;padding:1rem;margin:1rem 0;box-shadow:0 4px 15px rgba(0,0,0,.08);}
+.day-header{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:.5rem;background:var(--lc);border-radius:8px;transition:background .3s;}
+.day-header:hover{background:#e8e4d9;}
+.day-label{font-weight:800;color:var(--pb);font-size:1.1rem;}
+.task-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;max-height:0;overflow:hidden;transition:max-height .4s;}
+@media(min-width:600px){.task-grid{grid-template-columns:repeat(3,1fr);}}
+.task-grid.expanded{max-height:1000px;padding-top:1rem;}
+.task-item{background:var(--lc);border-radius:10px;padding:1rem;border:2px solid transparent;cursor:pointer;text-align:center;transition:all .3s;}
+.task-item:hover{border-color:var(--pb);transform:translateY(-2px);box-shadow:0 4px 8px rgba(0,0,0,.1);}
+.task-item.completed{background:#E8F5E9;border-color:var(--sg);}
+.task-item.review-task{background:#E3F2FD;border-color:var(--rev);}
+.task-item.review-task.completed{background:#BBDEFB;}
+.checkbox{width:20px;height:20px;border:2px solid var(--pb);border-radius:4px;margin:0 auto .5rem;display:flex;align-items:center;justify-content:center;font-size:.7rem;transition:all .3s;}
+.task-item.completed .checkbox{background:var(--sg);border-color:var(--sg);color:white;}
+.task-item.review-task .checkbox{border-color:var(--rev);}
+.task-item.review-task.completed .checkbox{background:var(--rev);border-color:var(--rev);color:white;}
+.task-icon{font-size:1.2rem;margin-bottom:.3rem;color:var(--pb);}
+.task-item.completed .task-icon{color:var(--sg);}
+.task-item.review-task .task-icon{color:var(--rev);}
+.task-label{font-size:.7rem;font-weight:600;color:var(--db);}
+.toggle-icon{transition:transform .3s;color:var(--pb);}
+.toggle-icon.rotated{transform:rotate(180deg);}
+.chapter-complete{background:linear-gradient(135deg,var(--ag),#FF6B6B);color:white;padding:.5rem;border-radius:8px;text-align:center;font-weight:700;margin-top:.5rem;animation:fadeIn .5s;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+.toast{position:fixed;bottom:200px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--db);color:white;padding:1rem 2rem;border-radius:25px;font-weight:700;opacity:0;transition:all .3s;z-index:1000;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+/* Motivational Banner */
+.motivation-banner{background:linear-gradient(135deg,var(--ag),#FF6B6B);color:white;padding:1rem;border-radius:15px;text-align:center;margin:1rem 0;font-weight:700;font-size:1.1rem;animation:slideDown .5s;}
+@keyframes slideDown{from{transform:translateY(-20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+
+/* Day Counter */
+.day-counter-section{background:white;border-radius:15px;padding:1rem;margin:1rem 0;box-shadow:0 4px 15px rgba(0,0,0,.08);text-align:center;}
+.day-counter-title{font-weight:700;color:var(--pb);margin-bottom:.5rem;}
+.day-counter{display:flex;justify-content:center;align-items:center;gap:1rem;flex-wrap:wrap;}
+.counter-box{background:linear-gradient(135deg,var(--pb),var(--db));color:white;padding:1rem 2rem;border-radius:15px;cursor:pointer;transition:all .3s;min-width:150px;}
+.counter-box:hover{transform:scale(1.05);box-shadow:0 4px 15px rgba(0,0,0,.2);}
+.counter-number{font-size:2rem;font-weight:900;}
+.counter-label{font-size:.8rem;opacity:.9;}
+.counter-btn{background:linear-gradient(135deg,var(--ag),#FF6B6B);color:white;border:none;padding:.8rem 1.5rem;border-radius:10px;font-weight:700;cursor:pointer;transition:all .3s;}
+.counter-btn:hover{transform:scale(1.05);box-shadow:0 4px 12px rgba(255,107,107,.4);}
+
+/* Celebration Modal */
+.celebration-modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:2000;}
+.celebration-modal.show{display:flex;}
+.celebration-content{background:linear-gradient(135deg,var(--ag),#FF6B6B);padding:2rem;border-radius:20px;text-align:center;color:white;max-width:90%;animation:bounceIn .5s;}
+@keyframes bounceIn{0%{transform:scale(0);}50%{transform:scale(1.1);}100%{transform:scale(1);}}
+.celebration-icon{font-size:4rem;margin-bottom:1rem;}
+.celebration-title{font-size:1.5rem;font-weight:900;margin-bottom:.5rem;}
+.celebration-text{font-size:1rem;margin-bottom:1.5rem;}
+.celebration-btn{background:white;color:var(--db);border:none;padding:.8rem 2rem;border-radius:25px;font-weight:700;cursor:pointer;}
+
+/* Bottom Fixed Bar */
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;background:white;padding:1rem;box-shadow:0 -4px 20px rgba(0,0,0,.1);display:flex;justify-content:space-between;align-items:center;gap:1rem;z-index:100;}
+@media(max-width:600px){.bottom-bar{flex-direction:column;gap:.5rem;padding:.5rem;}}
+
+/* Niya Section */
+.niya-section{background:linear-gradient(135deg,var(--sp),#1B5E20);border-radius:15px;padding:1rem;color:white;min-width:220px;display:flex;flex-direction:column;align-items:center;gap:.5rem;}
+.niya-title{font-weight:800;font-size:.9rem;display:flex;align-items:center;gap:.5rem;}
+.niya-quote{font-size:.75rem;font-style:italic;opacity:.9;text-align:center;margin:.3rem 0;}
+.niya-counter{background:rgba(255,255,255,.2);padding:.3rem .8rem;border-radius:20px;font-size:1.2rem;font-weight:900;min-width:60px;text-align:center;}
+.niya-btn{background:linear-gradient(135deg,#FFD700,#FFA000);color:var(--db);border:none;padding:.5rem 1rem;border-radius:10px;font-weight:700;font-size:.8rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;gap:.5rem;}
+.niya-btn:hover{transform:scale(1.05);box-shadow:0 4px 12px rgba(255,215,0,.4);}
+
+/* Proud Section */
+.proud-section{background:linear-gradient(135deg,var(--pb),var(--db));border-radius:15px;padding:1rem;color:var(--cr);flex:1;max-width:400px;}
+.proud-title{font-weight:800;font-size:.9rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;}
+.proud-input{width:100%;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:8px;padding:.5rem;color:white;font-family:inherit;font-size:.8rem;resize:none;min-height:60px;}
+.proud-input:focus{outline:none;border-color:var(--ag);background:rgba(255,255,255,.15);}
+.proud-input::placeholder{color:rgba(255,255,255,.5);}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<!-- Celebration Modal -->
+<div class="celebration-modal" id="celebrationModal">
+<div class="celebration-content">
+<div class="celebration-icon" id="celebrationIcon">🎉</div>
+<div class="celebration-title" id="celebrationTitle">مبروك!</div>
+<div class="celebration-text" id="celebrationText">أحسنت!</div>
+<button class="celebration-btn" onclick="closeCelebration()">استمرار</button>
+</div>
+</div>
+
+<header class="header">
+<h1 class="main-title">⚡ الريمونتادا ⚡</h1>
+<div class="subtitle">"البداية القوية هي نصف المعركة"</div>
+<div class="stats-bar">
+<div class="stat-pill">21 كيمياء</div>
+<div class="stat-pill">17 فيزياء</div>
+<div class="stat-pill">6 عضوية</div>
+<div class="stat-pill">44 يوم</div>
+</div>
+</header>
+
+<div class="week-nav">
+<button class="week-btn" onclick="changeWeek(-1)"><i class="fas fa-chevron-right"></i></button>
+<div class="week-title" id="weekTitle">الأسبوع الأول</div>
+<button class="week-btn" onclick="changeWeek(1)"><i class="fas fa-chevron-left"></i></button>
+</div>
+
+<div class="container">
+<!-- Motivational Banner -->
+<div class="motivation-banner" id="motivationBanner">
+💪 كل يوم تقربك خطوة من هدفك! ابدأ بقوة!
+</div>
+
+<!-- Day Counter -->
+<div class="day-counter-section">
+<div class="day-counter-title">📊 عداد التقدم</div>
+<div class="day-counter">
+<div class="counter-box" onclick="handleDayEnd()">
+<div class="counter-number" id="dayNumber">1</div>
+<div class="counter-label">اليوم الـ 44</div>
+</div>
+<button class="counter-btn" onclick="handleDayEnd()">
+<i class="fas fa-flag-checkered"></i> انتهيت من اليوم!
+</button>
+</div>
+</div>
+
+<div class="progress-section">
+<div style="display:flex;justify-content:space-between;margin-bottom:.5rem;font-weight:700;">
+<span>نسبة الإنجاز</span>
+<span id="progressPercent">0%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" id="progressFill" style="width:0%">0%</div>
+</div>
+</div>
+
+<div class="schedule-card">
+<div class="schedule-header">الجدول اليومي</div>
+<table class="schedule-table">
+<thead><tr><th>اليوم</th><th>التاريخ</th><th>المادة</th><th>الحصة</th></tr></thead>
+<tbody id="scheduleBody"></tbody>
+</table>
+</div>
+
+<div id="tasksContainer"></div>
+</div>
+
+<!-- Bottom Fixed Bar -->
+<div class="bottom-bar">
+<!-- Niya Section (Left) -->
+<div class="niya-section">
+<div class="niya-title"><i class="fas fa-praying-hands"></i> تجديد النية</div>
+<div class="niya-quote">"اللهم إني نويت المذاكرة لوجهك الكريم"</div>
+<div class="niya-counter" id="niyaCounter">0</div>
+<button class="niya-btn" onclick="renewNiya()"><i class="fas fa-heart"></i> جدد الآن</button>
+</div>
+
+<!-- Proud Section (Right) -->
+<div class="proud-section">
+<div class="proud-title"><i class="fas fa-trophy"></i> فخور الأسبوع ده إني:</div>
+<textarea class="proud-input" id="proudInput" placeholder="اكتب إنجازاتك هذا الأسبوع..."></textarea>
+</div>
+</div>
+
+<script>
+const weeksData = [{"id": 1, "title": "الأسبوع الأول (6 - 12 أبريل)", "schedule": [{"day": "الإثنين", "date": "6 أبريل", "subject": "كيمياء", "lesson": 1, "type": "chem", "chapter": 1}, {"day": "الثلاثاء", "date": "7 أبريل", "subject": "كيمياء", "lesson": 2, "type": "chem", "chapter": 1}, {"day": "الأربعاء", "date": "8 أبريل", "subject": "كيمياء", "lesson": 3, "type": "chem", "chapter": 1}, {"day": "الخميس", "date": "9 أبريل", "subject": "فيزياء", "lesson": 1, "type": "phys", "chapter": 1}, {"day": "الجمعة", "date": "10 أبريل", "subject": "كيمياء", "lesson": 4, "type": "chem", "chapter": 1}, {"day": "السبت", "date": "11 أبريل", "subject": "كيمياء", "lesson": 5, "type": "chem", "chapter": 1, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الباب الأول ✓"}, {"day": "الأحد", "date": "12 أبريل", "subject": "كيمياء", "lesson": 6, "type": "chem", "chapter": 2, "hasReview": true, "reviewType": "chem1", "reviewLabel": "حل لمون بالنعناع"}]}, {"id": 2, "title": "الأسبوع الثاني (13 - 19 أبريل)", "schedule": [{"day": "الإثنين", "date": "13 أبريل", "subject": "كيمياء", "lesson": 7, "type": "chem", "chapter": 2}, {"day": "الثلاثاء", "date": "14 أبريل", "subject": "كيمياء", "lesson": 8, "type": "chem", "chapter": 2}, {"day": "الأربعاء", "date": "15 أبريل", "subject": "كيمياء", "lesson": 9, "type": "chem", "chapter": 2}, {"day": "الخميس", "date": "16 أبريل", "subject": "فيزياء", "lesson": 2, "type": "phys", "chapter": 1}, {"day": "الجمعة", "date": "17 أبريل", "subject": "كيمياء", "lesson": 10, "type": "chem", "chapter": 2}, {"day": "السبت", "date": "18 أبريل", "subject": "كيمياء", "lesson": 11, "type": "chem", "chapter": 2, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الباب الثاني ✓"}, {"day": "الأحد", "date": "19 أبريل", "subject": "كيمياء", "lesson": 12, "type": "chem", "chapter": 3, "hasReview": true, "reviewType": "chem2", "reviewLabel": "حل كل يوم نص ساعة"}]}, {"id": 3, "title": "الأسبوع الثالث (20 - 26 أبريل)", "schedule": [{"day": "الإثنين", "date": "20 أبريل", "subject": "كيمياء", "lesson": 13, "type": "chem", "chapter": 3}, {"day": "الثلاثاء", "date": "21 أبريل", "subject": "كيمياء", "lesson": 14, "type": "chem", "chapter": 3}, {"day": "الأربعاء", "date": "22 أبريل", "subject": "كيمياء", "lesson": 15, "type": "chem", "chapter": 3, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الباب الثالث ✓"}, {"day": "الخميس", "date": "23 أبريل", "subject": "فيزياء", "lesson": 3, "type": "phys", "chapter": 1}, {"day": "الجمعة", "date": "24 أبريل", "subject": "كيمياء", "lesson": 16, "type": "chem", "chapter": 4}, {"day": "السبت", "date": "25 أبريل", "subject": "كيمياء", "lesson": 17, "type": "chem", "chapter": 4}, {"day": "الأحد", "date": "26 أبريل", "subject": "كيمياء", "lesson": 18, "type": "chem", "chapter": 4}]}, {"id": 4, "title": "الأسبوع الرابع (27 أبريل - 3 مايو)", "schedule": [{"day": "الإثنين", "date": "27 أبريل", "subject": "كيمياء", "lesson": 19, "type": "chem", "chapter": 4}, {"day": "الثلاثاء", "date": "28 أبريل", "subject": "كيمياء", "lesson": 20, "type": "chem", "chapter": 4}, {"day": "الأربعاء", "date": "29 أبريل", "subject": "كيمياء", "lesson": 21, "type": "chem", "chapter": 4, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الباب الرابع ✓"}, {"day": "الخميس", "date": "30 أبريل", "subject": "فيزياء", "lesson": 4, "type": "phys", "chapter": 1, "hasReview": true, "reviewType": "chem3", "reviewLabel": "حل كتاب المراجعة النهائية"}, {"day": "الجمعة", "date": "1 مايو", "subject": "فيزياء", "lesson": 5, "type": "phys", "chapter": 1}, {"day": "السبت", "date": "2 مايو", "subject": "فيزياء", "lesson": 6, "type": "phys", "chapter": 1}, {"day": "الأحد", "date": "3 مايو", "subject": "فيزياء", "lesson": 7, "type": "phys", "chapter": 1, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الفصل الأول ✓"}]}, {"id": 5, "title": "الأسبوع الخامس (4 - 10 مايو)", "schedule": [{"day": "الإثنين", "date": "4 مايو", "subject": "فيزياء", "lesson": 8, "type": "phys", "chapter": 2}, {"day": "الثلاثاء", "date": "5 مايو", "subject": "فيزياء", "lesson": 9, "type": "phys", "chapter": 2}, {"day": "الأربعاء", "date": "6 مايو", "subject": "فيزياء", "lesson": 10, "type": "phys", "chapter": 2, "hasReview": true, "reviewType": "phys1", "reviewLabel": "حل كتاب نيوتن"}, {"day": "الخميس", "date": "7 مايو", "subject": "فيزياء", "lesson": 11, "type": "phys", "chapter": 2}, {"day": "الجمعة", "date": "8 مايو", "subject": "فيزياء", "lesson": 12, "type": "phys", "chapter": 2, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الفصل الثاني ✓"}, {"day": "السبت", "date": "9 مايو", "subject": "كيمياء عضوية", "lesson": 1, "type": "org"}, {"day": "الأحد", "date": "10 مايو", "subject": "كيمياء عضوية", "lesson": 2, "type": "org"}]}, {"id": 6, "title": "الأسبوع السادس (11 - 17 مايو)", "schedule": [{"day": "الإثنين", "date": "11 مايو", "subject": "فيزياء", "lesson": 13, "type": "phys", "chapter": 3, "hasReview": true, "reviewType": "phys2", "reviewLabel": "حل المراجعة النهائية"}, {"day": "الثلاثاء", "date": "12 مايو", "subject": "فيزياء", "lesson": 14, "type": "phys", "chapter": 3}, {"day": "الأربعاء", "date": "13 مايو", "subject": "فيزياء", "lesson": 15, "type": "phys", "chapter": 3}, {"day": "الخميس", "date": "14 مايو", "subject": "فيزياء", "lesson": 16, "type": "phys", "chapter": 3}, {"day": "الجمعة", "date": "15 مايو", "subject": "فيزياء", "lesson": 17, "type": "phys", "chapter": 3, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الفصل الثالث ✓"}, {"day": "السبت", "date": "16 مايو", "subject": "كيمياء عضوية", "lesson": 3, "type": "org", "hasReview": true, "reviewType": "phys3", "reviewLabel": "حل كتاب السنة السابقة"}, {"day": "الأحد", "date": "17 مايو", "subject": "كيمياء عضوية", "lesson": 4, "type": "org"}]}, {"id": 7, "title": "الأسبوع السابع (18 - 19 مايو)", "schedule": [{"day": "الإثنين", "date": "18 مايو", "subject": "كيمياء عضوية", "lesson": 5, "type": "org"}, {"day": "الثلاثاء", "date": "19 مايو", "subject": "كيمياء عضوية", "lesson": 6, "type": "org", "lastInChapter": true, "chapterMessage": "تم الانتهاء من العضوية ✓"}]}];
+
+const chemTasks = [{id:'lecture', label:'سماع المحاضرة كاملة', icon:'fa-headphones'}, {id:'homework', label:'حل الواجب', icon:'fa-pen'}, {id:'past', label:'حل اسئلة السنين السابقة', icon:'fa-graduation-cap'}, {id:'mandatory', label:'حل كتاب مندليف', icon:'fa-book'}, {id:'review', label:'حل كتاب التفوق', icon:'fa-star'}];
+const physTasks = [{id:'lecture', label:'سماع المحاضرة كاملة', icon:'fa-headphones'}, {id:'homework', label:'حل الواجب', icon:'fa-pen'}, {id:'past', label:'حل اسئلة السنوات السابقة', icon:'fa-graduation-cap'}, {id:'exambook', label:'حل كتاب الامتحان', icon:'fa-file-alt'}, {id:'review', label:'حل كتاب التفوق', icon:'fa-star'}];
+const orgTasks = [{id:'lecture', label:'سماع المحاضرة كاملة', icon:'fa-headphones'}, {id:'homework', label:'حل الواجب', icon:'fa-pen'}, {id:'past', label:'حل اسئلة السنين السابقة', icon:'fa-graduation-cap'}, {id:'mandatory', label:'حل كتاب مندليف', icon:'fa-book'}, {id:'review', label:'حل كتاب التفوق', icon:'fa-star'}];
+
+// Review Tasks - Detailed
+const reviewTasks = {
+'chem1': {label:'حل لمون بالنعناع', icon:'fa-lemon', subtasks: ['حل كل يوم نص ساعة كيمياء', 'حل كتاب المراجعة النهائية', 'حل امتحانات مندليف']},
+'chem2': {label:'حل كل يوم نص ساعة', icon:'fa-clock', subtasks: ['حل كل يوم نص ساعة كيمياء', 'حل كتاب المراجعة النهائية', 'حل امتحانات مندليف']},
+'chem3': {label:'حل كتاب المراجعة النهائية', icon:'fa-book-open', subtasks: ['حل كل يوم نص ساعة كيمياء', 'حل كتاب المراجعة النهائية', 'حل امتحانات مندليف']},
+'phys1': {label:'حل كتاب نيوتن', icon:'fa-book', subtasks: ['حل كتاب نيوتن', 'حل المراجعة النهائية', 'حل كتاب السنة السابقة']},
+'phys2': {label:'حل المراجعة النهائية', icon:'fa-book-open', subtasks: ['حل كتاب نيوتن', 'حل المراجعة النهائية', 'حل كتاب السنة السابقة']},
+'phys3': {label:'حل كتاب السنة السابقة', icon:'fa-history', subtasks: ['حل كتاب نيوتن', 'حل المراجعة النهائية', 'حل كتاب السنة السابقة']}
+};
+
+// Motivational Quotes
+const weekQuotes = [
+"💪 كل يوم تقربك خطوة من هدفك! ابدأ بقوة!",
+"🔥 لا تستسلم! النجاح يحتاج صبراً ومثابرة!",
+"⚡ أنت أقوى مما تتخيل! واصل التقدم!",
+"🎯 ركز على هدفك ولا تنظر للخلف!",
+"🏆 النجاح قريب! استمر في المذاكرة!",
+"🌟 أنت تستحق الأفضل! اجتهد أكثر!",
+"🎓 الفوز بانتظارك! اجعل هذا الأسبوع الأقوى!"
+];
+
+// Day End Quotes
+const dayQuotes = [
+"✨ أحسنت! اليوم كان ناجحاً!",
+"💪 تقدم رائع! استمر على هذا النحو!",
+"🔥 أنت تقترب من هدفك يوماً بعد يوم!",
+"⚡ إنجاز مميز! فخور بك!",
+"🎯 هدفك أصبح أقرب! واصل!",
+"🏆 أداء ممتاز! احتفظ بهذا الزخم!",
+"🌟 النجاح يحب المجتهدين!",
+"💫 يوم رائع! غداً سيكون أفضل!"
+];
+
+let currentWeek = 0;
+let currentDay = 1;
+let completedTasks = JSON.parse(localStorage.getItem('completedTasks') || '{}');
+let niyaCount = parseInt(localStorage.getItem('niyaCount') || '0');
+let savedDay = parseInt(localStorage.getItem('currentDay') || '1');
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+currentDay = savedDay;
+renderWeek();
+updateProgress();
+updateNiyaDisplay();
+loadProudText();
+updateDayCounter();
+updateMotivationBanner();
+document.getElementById('proudInput').addEventListener('input', saveProudText);
+});
+
+// Niya Functions
+function updateNiyaDisplay() {
+document.getElementById('niyaCounter').textContent = niyaCount;
+}
+
+function renewNiya() {
+niyaCount++;
+localStorage.setItem('niyaCount', niyaCount);
+updateNiyaDisplay();
+showToast('✨ اللهم إني نويت المذاكرة لوجهك الكريم! بارك الله فيك');
+const btn = document.querySelector('.niya-btn');
+btn.style.transform = 'scale(0.95)';
+setTimeout(() => btn.style.transform = 'scale(1)', 100);
+}
+
+// Proud Text Functions
+function loadProudText() {
+const saved = localStorage.getItem('proudText_' + currentWeek);
+if(saved) document.getElementById('proudInput').value = saved;
+}
+
+function saveProudText() {
+const text = document.getElementById('proudInput').value;
+localStorage.setItem('proudText_' + currentWeek, text);
+}
+
+// Motivation Banner
+function updateMotivationBanner() {
+document.getElementById('motivationBanner').textContent = weekQuotes[currentWeek];
+}
+
+// Day Counter
+function updateDayCounter() {
+document.getElementById('dayNumber').textContent = currentDay;
+}
+
+function handleDayEnd() {
+const quote = dayQuotes[Math.floor(Math.random() * dayQuotes.length)];
+showToast(quote);
+
+// Check if end of week
+if(currentDay % 7 === 0 && currentDay < 44) {
+setTimeout(() => {
+showCelebration('🎉', 'أحسنت! أكملت أسبوعاً بنجاح!', 'استمر في التقدم!');
+}, 1000);
+}
+
+// Check if end of schedule (44 days)
+if(currentDay === 44) {
+setTimeout(() => {
+showCelebration('🏆', 'مبروك! أكملت الـ44 يوم!', 'أنت بطل! النجاح بانتظارك!');
+}, 1000);
+}
+
+// Increment day
+currentDay++;
+localStorage.setItem('currentDay', currentDay);
+updateDayCounter();
+}
+
+function showCelebration(icon, title, text) {
+document.getElementById('celebrationIcon').textContent = icon;
+document.getElementById('celebrationTitle').textContent = title;
+document.getElementById('celebrationText').textContent = text;
+document.getElementById('celebrationModal').classList.add('show');
+}
+
+function closeCelebration() {
+document.getElementById('celebrationModal').classList.remove('show');
+}
+
+// Week Navigation
+function changeWeek(d) {
+currentWeek += d;
+if(currentWeek < 0) currentWeek = weeksData.length - 1;
+if(currentWeek >= weeksData.length) currentWeek = 0;
+renderWeek();
+updateProgress();
+loadProudText();
+updateMotivationBanner();
+}
+
+// Render Week
+function renderWeek() {
+const w = weeksData[currentWeek];
+document.getElementById('weekTitle').textContent = w.title;
+
+// Schedule Table
+document.getElementById('scheduleBody').innerHTML = w.schedule.map((item) => {
+const sc = item.type === 'chem' ? 'subject-chem' : item.type === 'phys' ? 'subject-phys' : 'subject-org';
+const chapterBadge = item.lastInChapter ? `<div style="font-size:0.7rem;color:var(--ag);">🏆 ${item.chapterMessage}</div>` : '';
+const reviewBadge = item.hasReview ? `<div style="font-size:0.7rem;color:var(--rev);">📚 ${item.reviewLabel}</div>` : '';
+return `<tr><td style="font-weight:700;color:var(--pb);">${item.day}</td><td>${item.date}</td><td class="${sc}">${item.subject}${chapterBadge}${reviewBadge}</td><td>${item.lesson}</td></tr>`;
+}).join('');
+
+// Tasks
+let tasksHTML = '';
+w.schedule.forEach((day, di) => {
+const dk = `week${currentWeek}_day${di}`;
+let taskTypes = day.type === 'chem' ? chemTasks : day.type === 'phys' ? physTasks : orgTasks;
+let tasksContent = '';
+
+// Regular tasks
+if(taskTypes.length > 0) {
+tasksContent = taskTypes.map(task => {
+const tk = `${dk}_${task.id}`;
+const ic = completedTasks[tk];
+return `<div class="task-item ${ic ? 'completed' : ''}" onclick="toggleTask('${tk}', this)"><div class="checkbox">${ic ? '<i class="fas fa-check"></i>' : ''}</div><div class="task-icon"><i class="fas ${task.icon}"></i></div><div class="task-label">${task.label}</div></div>`;
+}).join('');
+}
+
+// Review tasks with subtasks
+if(day.hasReview && reviewTasks[day.reviewType]) {
+const rev = reviewTasks[day.reviewType];
+const tk = `${dk}_review_${day.reviewType}`;
+const ic = completedTasks[tk];
+let subtasksHTML = rev.subtasks.map(st => `<div style="font-size:0.65rem;color:var(--rev);margin-top:2px;">• ${st}</div>`).join('');
+tasksContent += `<div class="task-item review-task ${ic ? 'completed' : ''}" onclick="toggleTask('${tk}', this)"><div class="checkbox">${ic ? '<i class="fas fa-check"></i>' : ''}</div><div class="task-icon"><i class="fas ${rev.icon}"></i></div><div class="task-label">${rev.label}</div>${subtasksHTML}</div>`;
+}
+
+const dayLabel = day.type === 'chem' ? 'كيمياء' : day.type === 'phys' ? 'فيزياء' : 'عضوية';
+const expanded = di === 0 ? 'expanded' : '';
+const rotated = di === 0 ? 'rotated' : '';
+let extraBadge = day.hasReview ? `<span style="background:var(--rev);color:white;padding:.2rem .5rem;border-radius:10px;font-size:.7rem;margin-right:.5rem;">📚 مراجعة</span>` : '';
+
+tasksHTML += `<div class="day-task"><div class="day-header" onclick="toggleDay(this)"><div style="display:flex;align-items:center;gap:1rem;"><span class="day-label">${dayLabel}</span>${extraBadge}<span style="color:var(--lb);font-size:.8rem;">${day.date}</span></div><i class="fas fa-chevron-down toggle-icon ${rotated}"></i></div><div class="task-grid ${expanded}">${tasksContent}</div>${day.lastInChapter ? `<div class="chapter-complete">${day.chapterMessage}</div>` : ''}</div>`;
+});
+
+document.getElementById('tasksContainer').innerHTML = tasksHTML;
+}
+
+function toggleDay(header) {
+const grid = header.nextElementSibling;
+const icon = header.querySelector('.toggle-icon');
+grid.classList.toggle('expanded');
+icon.classList.toggle('rotated');
+}
+
+function toggleTask(tk, el) {
+el.classList.toggle('completed');
+const cb = el.querySelector('.checkbox');
+if(el.classList.contains('completed')) {
+completedTasks[tk] = true;
+cb.innerHTML = '<i class="fas fa-check"></i>';
+} else {
+delete completedTasks[tk];
+cb.innerHTML = '';
+}
+localStorage.setItem('completedTasks', JSON.stringify(completedTasks));
+updateProgress();
+}
+
+function updateProgress() {
+const total = document.querySelectorAll('.task-item').length;
+const completed = document.querySelectorAll('.task-item.completed').length;
+const percent = total > 0 ? Math.round((completed/total)*100) : 0;
+document.getElementById('progressPercent').textContent = percent + '%';
+document.getElementById('progressFill').style.width = percent + '%';
+document.getElementById('progressFill').textContent = percent > 10 ? percent + '%' : '';
+}
+
+function showToast(msg) {
+const t = document.getElementById('toast');
+t.textContent = msg;
+t.classList.add('show');
+setTimeout(() => t.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
