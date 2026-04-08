@@ -18,7 +18,7 @@ body{font-family:'Tajawal',sans-serif;background:linear-gradient(135deg,#FAF8F0 
 .week-nav{display:flex;justify-content:center;align-items:center;gap:1rem;padding:1.5rem;background:var(--lc);border-bottom:3px solid var(--pb);}
 .week-btn{background:var(--pb);color:white;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.2rem;transition:all .3s;}
 .week-btn:hover{background:var(--db);transform:scale(1.1);}
-.week-title{font-size:1.1rem;font-weight:800;color:var(--pb);min-width:250px;text-align:center;}
+.week-title{font-size:1.1rem;font-weight:800;color:var(--pb);min-width:280px;text-align:center;}
 .container{max-width:900px;margin:0 auto;padding:1rem;}
 .progress-section{background:white;border-radius:15px;padding:1.5rem;margin:1rem 0;box-shadow:0 4px 15px rgba(0,0,0,.08);}
 .progress-bar{height:20px;background:#eee;border-radius:10px;overflow:hidden;}
@@ -192,7 +192,95 @@ body{font-family:'Tajawal',sans-serif;background:linear-gradient(135deg,#FAF8F0 
 </div>
 
 <script>
-const weeksData = [{"id": 1, "title": "الأسبوع الأول (6 - 12 أبريل)", "schedule": [{"day": "الإثنين", "date": "6 أبريل", "subject": "كيمياء", "lesson": 1, "type": "chem", "chapter": 1}, {"day": "الثلاثاء", "date": "7 أبريل", "subject": "كيمياء", "lesson": 2, "type": "chem", "chapter": 1}, {"day": "الأربعاء", "date": "8 أبريل", "subject": "كيمياء", "lesson": 3, "type": "chem", "chapter": 1}, {"day": "الخميس", "date": "9 أبريل", "subject": "فيزياء", "lesson": 1, "type": "phys", "chapter": 1}, {"day": "الجمعة", "date": "10 أبريل", "subject": "كيمياء", "lesson": 4, "type": "chem", "chapter": 1}, {"day": "السبت", "date": "11 أبريل", "subject": "كيمياء", "lesson": 5, "type": "chem", "chapter": 1, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الباب الأول ✓"}, {"day": "الأحد", "date": "12 أبريل", "subject": "كيمياء", "lesson": 6, "type": "chem", "chapter": 2, "hasReview": true, "reviewType": "chem1", "reviewLabel": "حل لمون بالنعناع"}]}, {"id": 2, "title": "الأسبوع الثاني (13 - 19 أبريل)", "schedule": [{"day": "الإثنين", "date": "13 أبريل", "subject": "كيمياء", "lesson": 7, "type": "chem", "chapter": 2}, {"day": "الثلاثاء", "date": "14 أبريل", "subject": "كيمياء", "lesson": 8, "type": "chem", "chapter": 2}, {"day": "الأربعاء", "date": "15 أبريل", "subject": "كيمياء", "lesson": 9, "type": "chem", "chapter": 2}, {"day": "الخميس", "date": "16 أبريل", "subject": "فيزياء", "lesson": 2, "type": "phys", "chapter": 1}, {"day": "الجمعة", "date": "17 أبريل", "subject": "كيمياء", "lesson": 10, "type": "chem", "chapter": 2}, {"day": "السبت", "date": "18 أبريل", "subject": "كيمياء", "lesson": 11, "type": "chem", "chapter": 2, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الباب الثاني ✓"}, {"day": "الأحد", "date": "19 أبريل", "subject": "كيمياء", "lesson": 12, "type": "chem", "chapter": 3, "hasReview": true, "reviewType": "chem2", "reviewLabel": "حل كل يوم نص ساعة"}]}, {"id": 3, "title": "الأسبوع الثالث (20 - 26 أبريل)", "schedule": [{"day": "الإثنين", "date": "20 أبريل", "subject": "كيمياء", "lesson": 13, "type": "chem", "chapter": 3}, {"day": "الثلاثاء", "date": "21 أبريل", "subject": "كيمياء", "lesson": 14, "type": "chem", "chapter": 3}, {"day": "الأربعاء", "date": "22 أبريل", "subject": "كيمياء", "lesson": 15, "type": "chem", "chapter": 3, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الباب الثالث ✓"}, {"day": "الخميس", "date": "23 أبريل", "subject": "فيزياء", "lesson": 3, "type": "phys", "chapter": 1}, {"day": "الجمعة", "date": "24 أبريل", "subject": "كيمياء", "lesson": 16, "type": "chem", "chapter": 4}, {"day": "السبت", "date": "25 أبريل", "subject": "كيمياء", "lesson": 17, "type": "chem", "chapter": 4}, {"day": "الأحد", "date": "26 أبريل", "subject": "كيمياء", "lesson": 18, "type": "chem", "chapter": 4}]}, {"id": 4, "title": "الأسبوع الرابع (27 أبريل - 3 مايو)", "schedule": [{"day": "الإثنين", "date": "27 أبريل", "subject": "كيمياء", "lesson": 19, "type": "chem", "chapter": 4}, {"day": "الثلاثاء", "date": "28 أبريل", "subject": "كيمياء", "lesson": 20, "type": "chem", "chapter": 4}, {"day": "الأربعاء", "date": "29 أبريل", "subject": "كيمياء", "lesson": 21, "type": "chem", "chapter": 4, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الباب الرابع ✓"}, {"day": "الخميس", "date": "30 أبريل", "subject": "فيزياء", "lesson": 4, "type": "phys", "chapter": 1, "hasReview": true, "reviewType": "chem3", "reviewLabel": "حل كتاب المراجعة النهائية"}, {"day": "الجمعة", "date": "1 مايو", "subject": "فيزياء", "lesson": 5, "type": "phys", "chapter": 1}, {"day": "السبت", "date": "2 مايو", "subject": "فيزياء", "lesson": 6, "type": "phys", "chapter": 1}, {"day": "الأحد", "date": "3 مايو", "subject": "فيزياء", "lesson": 7, "type": "phys", "chapter": 1, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الفصل الأول ✓"}]}, {"id": 5, "title": "الأسبوع الخامس (4 - 10 مايو)", "schedule": [{"day": "الإثنين", "date": "4 مايو", "subject": "فيزياء", "lesson": 8, "type": "phys", "chapter": 2}, {"day": "الثلاثاء", "date": "5 مايو", "subject": "فيزياء", "lesson": 9, "type": "phys", "chapter": 2}, {"day": "الأربعاء", "date": "6 مايو", "subject": "فيزياء", "lesson": 10, "type": "phys", "chapter": 2, "hasReview": true, "reviewType": "phys1", "reviewLabel": "حل كتاب نيوتن"}, {"day": "الخميس", "date": "7 مايو", "subject": "فيزياء", "lesson": 11, "type": "phys", "chapter": 2}, {"day": "الجمعة", "date": "8 مايو", "subject": "فيزياء", "lesson": 12, "type": "phys", "chapter": 2, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الفصل الثاني ✓"}, {"day": "السبت", "date": "9 مايو", "subject": "كيمياء عضوية", "lesson": 1, "type": "org"}, {"day": "الأحد", "date": "10 مايو", "subject": "كيمياء عضوية", "lesson": 2, "type": "org"}]}, {"id": 6, "title": "الأسبوع السادس (11 - 17 مايو)", "schedule": [{"day": "الإثنين", "date": "11 مايو", "subject": "فيزياء", "lesson": 13, "type": "phys", "chapter": 3, "hasReview": true, "reviewType": "phys2", "reviewLabel": "حل المراجعة النهائية"}, {"day": "الثلاثاء", "date": "12 مايو", "subject": "فيزياء", "lesson": 14, "type": "phys", "chapter": 3}, {"day": "الأربعاء", "date": "13 مايو", "subject": "فيزياء", "lesson": 15, "type": "phys", "chapter": 3}, {"day": "الخميس", "date": "14 مايو", "subject": "فيزياء", "lesson": 16, "type": "phys", "chapter": 3}, {"day": "الجمعة", "date": "15 مايو", "subject": "فيزياء", "lesson": 17, "type": "phys", "chapter": 3, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الفصل الثالث ✓"}, {"day": "السبت", "date": "16 مايو", "subject": "كيمياء عضوية", "lesson": 3, "type": "org", "hasReview": true, "reviewType": "phys3", "reviewLabel": "حل كتاب السنة السابقة"}, {"day": "الأحد", "date": "17 مايو", "subject": "كيمياء عضوية", "lesson": 4, "type": "org"}]}, {"id": 7, "title": "الأسبوع السابع (18 - 19 مايو)", "schedule": [{"day": "الإثنين", "date": "18 مايو", "subject": "كيمياء عضوية", "lesson": 5, "type": "org"}, {"day": "الثلاثاء", "date": "19 مايو", "subject": "كيمياء عضوية", "lesson": 6, "type": "org", "lastInChapter": true, "chapterMessage": "تم الانتهاء من العضوية ✓"}]}];
+// البداية: ٨ أبريل ٢٠٢٦ (الأربعاء)
+const weeksData = [
+{
+"id": 1,
+"title": "الأسبوع الأول (٨ - ١٤ أبريل)",
+"schedule": [
+{"day": "الأربعاء", "date": "٨ أبريل", "subject": "كيمياء", "lesson": 1, "type": "chem", "chapter": 1},
+{"day": "الخميس", "date": "٩ أبريل", "subject": "فيزياء", "lesson": 1, "type": "phys", "chapter": 1},
+{"day": "الجمعة", "date": "١٠ أبريل", "subject": "كيمياء", "lesson": 2, "type": "chem", "chapter": 1},
+{"day": "السبت", "date": "١١ أبريل", "subject": "كيمياء", "lesson": 3, "type": "chem", "chapter": 1},
+{"day": "الأحد", "date": "١٢ أبريل", "subject": "كيمياء", "lesson": 4, "type": "chem", "chapter": 1, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الباب الأول ✓"},
+{"day": "الإثنين", "date": "١٣ أبريل", "subject": "كيمياء", "lesson": 5, "type": "chem", "chapter": 2, "hasReview": true, "reviewType": "chem1", "reviewLabel": "حل لمون بالنعناع"},
+{"day": "الثلاثاء", "date": "١٤ أبريل", "subject": "كيمياء", "lesson": 6, "type": "chem", "chapter": 2}
+]
+},
+{
+"id": 2,
+"title": "الأسبوع الثاني (١٥ - ٢١ أبريل)",
+"schedule": [
+{"day": "الأربعاء", "date": "١٥ أبريل", "subject": "كيمياء", "lesson": 7, "type": "chem", "chapter": 2},
+{"day": "الخميس", "date": "١٦ أبريل", "subject": "فيزياء", "lesson": 2, "type": "phys", "chapter": 1},
+{"day": "الجمعة", "date": "١٧ أبريل", "subject": "كيمياء", "lesson": 8, "type": "chem", "chapter": 2},
+{"day": "السبت", "date": "١٨ أبريل", "subject": "كيمياء", "lesson": 9, "type": "chem", "chapter": 2},
+{"day": "الأحد", "date": "١٩ أبريل", "subject": "كيمياء", "lesson": 10, "type": "chem", "chapter": 2, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الباب الثاني ✓"},
+{"day": "الإثنين", "date": "٢٠ أبريل", "subject": "كيمياء", "lesson": 11, "type": "chem", "chapter": 3, "hasReview": true, "reviewType": "chem2", "reviewLabel": "حل كل يوم نص ساعة"},
+{"day": "الثلاثاء", "date": "٢١ أبريل", "subject": "كيمياء", "lesson": 12, "type": "chem", "chapter": 3}
+]
+},
+{
+"id": 3,
+"title": "الأسبوع الثالث (٢٢ - ٢٨ أبريل)",
+"schedule": [
+{"day": "الأربعاء", "date": "٢٢ أبريل", "subject": "كيمياء", "lesson": 13, "type": "chem", "chapter": 3},
+{"day": "الخميس", "date": "٢٣ أبريل", "subject": "فيزياء", "lesson": 3, "type": "phys", "chapter": 1},
+{"day": "الجمعة", "date": "٢٤ أبريل", "subject": "كيمياء", "lesson": 14, "type": "chem", "chapter": 3},
+{"day": "السبت", "date": "٢٥ أبريل", "subject": "كيمياء", "lesson": 15, "type": "chem", "chapter": 3, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الباب الثالث ✓"},
+{"day": "الأحد", "date": "٢٦ أبريل", "subject": "كيمياء", "lesson": 16, "type": "chem", "chapter": 4},
+{"day": "الإثنين", "date": "٢٧ أبريل", "subject": "كيمياء", "lesson": 17, "type": "chem", "chapter": 4},
+{"day": "الثلاثاء", "date": "٢٨ أبريل", "subject": "كيمياء", "lesson": 18, "type": "chem", "chapter": 4}
+]
+},
+{
+"id": 4,
+"title": "الأسبوع الرابع (٢٩ أبريل - ٥ مايو)",
+"schedule": [
+{"day": "الأربعاء", "date": "٢٩ أبريل", "subject": "كيمياء", "lesson": 19, "type": "chem", "chapter": 4},
+{"day": "الخميس", "date": "٣٠ أبريل", "subject": "فيزياء", "lesson": 4, "type": "phys", "chapter": 1, "hasReview": true, "reviewType": "chem3", "reviewLabel": "حل كتاب المراجعة النهائية"},
+{"day": "الجمعة", "date": "١ مايو", "subject": "كيمياء", "lesson": 20, "type": "chem", "chapter": 4},
+{"day": "السبت", "date": "٢ مايو", "subject": "كيمياء", "lesson": 21, "type": "chem", "chapter": 4, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الباب الرابع ✓"},
+{"day": "الأحد", "date": "٣ مايو", "subject": "فيزياء", "lesson": 5, "type": "phys", "chapter": 1},
+{"day": "الإثنين", "date": "٤ مايو", "subject": "فيزياء", "lesson": 6, "type": "phys", "chapter": 1},
+{"day": "الثلاثاء", "date": "٥ مايو", "subject": "فيزياء", "lesson": 7, "type": "phys", "chapter": 1, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الفصل الأول ✓"}
+]
+},
+{
+"id": 5,
+"title": "الأسبوع الخامس (٦ - ١٢ مايو)",
+"schedule": [
+{"day": "الأربعاء", "date": "٦ مايو", "subject": "فيزياء", "lesson": 8, "type": "phys", "chapter": 2, "hasReview": true, "reviewType": "phys1", "reviewLabel": "حل كتاب نيوتن"},
+{"day": "الخميس", "date": "٧ مايو", "subject": "فيزياء", "lesson": 9, "type": "phys", "chapter": 2},
+{"day": "الجمعة", "date": "٨ مايو", "subject": "فيزياء", "lesson": 10, "type": "phys", "chapter": 2},
+{"day": "السبت", "date": "٩ مايو", "subject": "فيزياء", "lesson": 11, "type": "phys", "chapter": 2},
+{"day": "الأحد", "date": "١٠ مايو", "subject": "فيزياء", "lesson": 12, "type": "phys", "chapter": 2, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الفصل الثاني ✓"},
+{"day": "الإثنين", "date": "١١ مايو", "subject": "كيمياء عضوية", "lesson": 1, "type": "org"},
+{"day": "الثلاثاء", "date": "١٢ مايو", "subject": "كيمياء عضوية", "lesson": 2, "type": "org"}
+]
+},
+{
+"id": 6,
+"title": "الأسبوع السادس (١٣ - ١٩ مايو)",
+"schedule": [
+{"day": "الأربعاء", "date": "١٣ مايو", "subject": "فيزياء", "lesson": 13, "type": "phys", "chapter": 3, "hasReview": true, "reviewType": "phys2", "reviewLabel": "حل المراجعة النهائية"},
+{"day": "الخميس", "date": "١٤ مايو", "subject": "فيزياء", "lesson": 14, "type": "phys", "chapter": 3},
+{"day": "الجمعة", "date": "١٥ مايو", "subject": "فيزياء", "lesson": 15, "type": "phys", "chapter": 3},
+{"day": "السبت", "date": "١٦ مايو", "subject": "فيزياء", "lesson": 16, "type": "phys", "chapter": 3},
+{"day": "الأحد", "date": "١٧ مايو", "subject": "فيزياء", "lesson": 17, "type": "phys", "chapter": 3, "lastInChapter": true, "chapterMessage": "تم الانتهاء من الفصل الثالث ✓"},
+{"day": "الإثنين", "date": "١٨ مايو", "subject": "كيمياء عضوية", "lesson": 3, "type": "org", "hasReview": true, "reviewType": "phys3", "reviewLabel": "حل كتاب السنة السابقة"},
+{"day": "الثلاثاء", "date": "١٩ مايو", "subject": "كيمياء عضوية", "lesson": 4, "type": "org"}
+]
+},
+{
+"id": 7,
+"title": "الأسبوع السابع (٢٠ - ٢١ مايو)",
+"schedule": [
+{"day": "الأربعاء", "date": "٢٠ مايو", "subject": "كيمياء عضوية", "lesson": 5, "type": "org"},
+{"day": "الخميس", "date": "٢١ مايو", "subject": "كيمياء عضوية", "lesson": 6, "type": "org", "lastInChapter": true, "chapterMessage": "تم الانتهاء من العضوية ✓"}
+]
+}
+];
 
 const chemTasks = [{id:'lecture', label:'سماع المحاضرة كاملة', icon:'fa-headphones'}, {id:'homework', label:'حل الواجب', icon:'fa-pen'}, {id:'past', label:'حل اسئلة السنين السابقة', icon:'fa-graduation-cap'}, {id:'mandatory', label:'حل كتاب مندليف', icon:'fa-book'}, {id:'review', label:'حل كتاب التفوق', icon:'fa-star'}];
 const physTasks = [{id:'lecture', label:'سماع المحاضرة كاملة', icon:'fa-headphones'}, {id:'homework', label:'حل الواجب', icon:'fa-pen'}, {id:'past', label:'حل اسئلة السنوات السابقة', icon:'fa-graduation-cap'}, {id:'exambook', label:'حل كتاب الامتحان', icon:'fa-file-alt'}, {id:'review', label:'حل كتاب التفوق', icon:'fa-star'}];
